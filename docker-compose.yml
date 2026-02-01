@@ -8,12 +8,16 @@ services:
     environment:
       - PORT=7000
       - NODE_ENV=production
-   
+    networks:
+      - ai_network
+      - caddy_net
+
     dns:
       - 8.8.8.8
       - 8.8.4.4
 
-
-
-
-
+networks:
+  ai_network:
+    external: true
+  caddy_net:
+    external: true
